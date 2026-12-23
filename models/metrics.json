@@ -1,0 +1,870 @@
+{
+  "best_model": "LightGBM (balanced)",
+  "best_model_label": "LightGBM (balanced, user-selected)",
+  "selection_note": "Plain LightGBM scored the highest F1-macro by only 0.0008 (0.3535 vs 0.3527), but the balanced LightGBM was deliberately selected by the user as the final v5 model because it detects the dangerous classes far better: Severity 4 F1 0.1683 vs 0.0414 and Severity 3 F1 0.5041 vs 0.4212 (plain LightGBM almost never predicts Severity 4). This is a documented, deliberate choice - not a metric error.",
+  "models": {
+    "Logistic Regression": {
+      "accuracy": 0.3739,
+      "precision_macro": 0.3324,
+      "recall_macro": 0.526,
+      "f1_macro": 0.2636,
+      "per_class_f1": {
+        "1": 0.0576,
+        "2": 0.4904,
+        "3": 0.3984,
+        "4": 0.1079
+      },
+      "confusion_matrix": [
+        [
+          1937,
+          221,
+          258,
+          199
+        ],
+        [
+          54392,
+          80014,
+          52629,
+          51966
+        ],
+        [
+          7185,
+          6126,
+          26158,
+          10969
+        ],
+        [
+          1083,
+          991,
+          1819,
+          4053
+        ]
+      ],
+      "train_seconds": 226.6
+    },
+    "Decision Tree": {
+      "accuracy": 0.5386,
+      "precision_macro": 0.3498,
+      "recall_macro": 0.5303,
+      "f1_macro": 0.3337,
+      "per_class_f1": {
+        "1": 0.0857,
+        "2": 0.6712,
+        "3": 0.4484,
+        "4": 0.1294
+      },
+      "confusion_matrix": [
+        [
+          1406,
+          705,
+          330,
+          174
+        ],
+        [
+          25139,
+          126338,
+          51822,
+          35702
+        ],
+        [
+          3208,
+          8463,
+          30200,
+          8567
+        ],
+        [
+          433,
+          1966,
+          1923,
+          3624
+        ]
+      ],
+      "train_seconds": 47.7,
+      "feature_importance": [
+        {
+          "feature": "Start_Lng",
+          "importance": 0.1901
+        },
+        {
+          "feature": "Start_Lat",
+          "importance": 0.1643
+        },
+        {
+          "feature": "Pressure(in)",
+          "importance": 0.1011
+        },
+        {
+          "feature": "Traffic_Signal",
+          "importance": 0.0684
+        },
+        {
+          "feature": "Humidity(%)",
+          "importance": 0.0574
+        },
+        {
+          "feature": "Temperature(F)",
+          "importance": 0.0489
+        },
+        {
+          "feature": "Wind_Chill(F)",
+          "importance": 0.0455
+        },
+        {
+          "feature": "Weather_Condition_Fair",
+          "importance": 0.0355
+        },
+        {
+          "feature": "Wind_Speed(mph)",
+          "importance": 0.0353
+        },
+        {
+          "feature": "Month",
+          "importance": 0.0319
+        },
+        {
+          "feature": "State_CA",
+          "importance": 0.0197
+        },
+        {
+          "feature": "State_SC",
+          "importance": 0.0108
+        },
+        {
+          "feature": "Visibility(mi)",
+          "importance": 0.0107
+        },
+        {
+          "feature": "Crossing",
+          "importance": 0.0101
+        },
+        {
+          "feature": "Weather_Condition_Cloudy",
+          "importance": 0.0101
+        }
+      ]
+    },
+    "Random Forest": {
+      "accuracy": 0.5424,
+      "precision_macro": 0.3571,
+      "recall_macro": 0.5768,
+      "f1_macro": 0.3434,
+      "per_class_f1": {
+        "1": 0.098,
+        "2": 0.6704,
+        "3": 0.4597,
+        "4": 0.1455
+      },
+      "confusion_matrix": [
+        [
+          1794,
+          418,
+          255,
+          148
+        ],
+        [
+          28038,
+          125461,
+          53684,
+          31818
+        ],
+        [
+          3653,
+          7670,
+          31744,
+          7371
+        ],
+        [
+          523,
+          1726,
+          1988,
+          3709
+        ]
+      ],
+      "train_seconds": 154.5,
+      "feature_importance": [
+        {
+          "feature": "Start_Lat",
+          "importance": 0.1108
+        },
+        {
+          "feature": "Start_Lng",
+          "importance": 0.105
+        },
+        {
+          "feature": "Pressure(in)",
+          "importance": 0.0854
+        },
+        {
+          "feature": "Wind_Chill(F)",
+          "importance": 0.0678
+        },
+        {
+          "feature": "Temperature(F)",
+          "importance": 0.0627
+        },
+        {
+          "feature": "Traffic_Signal",
+          "importance": 0.056
+        },
+        {
+          "feature": "Humidity(%)",
+          "importance": 0.0463
+        },
+        {
+          "feature": "Wind_Speed(mph)",
+          "importance": 0.0383
+        },
+        {
+          "feature": "Weather_Condition_Fair",
+          "importance": 0.0383
+        },
+        {
+          "feature": "Crossing",
+          "importance": 0.0354
+        },
+        {
+          "feature": "State_CA",
+          "importance": 0.0246
+        },
+        {
+          "feature": "Weather_Condition_Clear",
+          "importance": 0.0235
+        },
+        {
+          "feature": "Month",
+          "importance": 0.023
+        },
+        {
+          "feature": "Weekday",
+          "importance": 0.0161
+        },
+        {
+          "feature": "Sunrise_Sunset_Night",
+          "importance": 0.0134
+        }
+      ]
+    },
+    "Gradient Boosting": {
+      "accuracy": 0.8099,
+      "precision_macro": 0.5706,
+      "recall_macro": 0.3019,
+      "f1_macro": 0.3146,
+      "per_class_f1": {
+        "1": 0.0541,
+        "2": 0.8922,
+        "3": 0.2905,
+        "4": 0.0215
+      },
+      "confusion_matrix": [
+        [
+          79,
+          2515,
+          21,
+          0
+        ],
+        [
+          199,
+          233160,
+          5596,
+          46
+        ],
+        [
+          21,
+          40772,
+          9632,
+          13
+        ],
+        [
+          7,
+          7217,
+          635,
+          87
+        ]
+      ],
+      "train_seconds": 376.4
+    },
+    "Gradient Boosting (balanced weights)": {
+      "accuracy": 0.5044,
+      "precision_macro": 0.3676,
+      "recall_macro": 0.6218,
+      "f1_macro": 0.3393,
+      "per_class_f1": {
+        "1": 0.081,
+        "2": 0.6253,
+        "3": 0.4894,
+        "4": 0.1616
+      },
+      "confusion_matrix": [
+        [
+          2029,
+          228,
+          194,
+          164
+        ],
+        [
+          40000,
+          111929,
+          48539,
+          38533
+        ],
+        [
+          4790,
+          5781,
+          32613,
+          7254
+        ],
+        [
+          663,
+          1042,
+          1503,
+          4738
+        ]
+      ],
+      "train_seconds": 1025.5
+    },
+    "XGBoost": {
+      "accuracy": 0.8156,
+      "precision_macro": 0.6277,
+      "recall_macro": 0.306,
+      "f1_macro": 0.3187,
+      "per_class_f1": {
+        "1": 0.0165,
+        "2": 0.8953,
+        "3": 0.3302,
+        "4": 0.0328
+      },
+      "confusion_matrix": [
+        [
+          22,
+          2568,
+          25,
+          0
+        ],
+        [
+          26,
+          233318,
+          5602,
+          55
+        ],
+        [
+          2,
+          39189,
+          11217,
+          30
+        ],
+        [
+          1,
+          7149,
+          662,
+          134
+        ]
+      ],
+      "train_seconds": 519.1,
+      "feature_importance": [
+        {
+          "feature": "Weekday",
+          "importance": 0.0684
+        },
+        {
+          "feature": "Month",
+          "importance": 0.0671
+        },
+        {
+          "feature": "State_GA",
+          "importance": 0.0575
+        },
+        {
+          "feature": "Weather_Condition_Fair",
+          "importance": 0.0424
+        },
+        {
+          "feature": "State_CA",
+          "importance": 0.0354
+        },
+        {
+          "feature": "Crossing",
+          "importance": 0.0336
+        },
+        {
+          "feature": "State_IL",
+          "importance": 0.0326
+        },
+        {
+          "feature": "State_WA",
+          "importance": 0.0293
+        },
+        {
+          "feature": "State_OR",
+          "importance": 0.0243
+        },
+        {
+          "feature": "Traffic_Signal",
+          "importance": 0.0242
+        },
+        {
+          "feature": "Stop",
+          "importance": 0.0242
+        },
+        {
+          "feature": "State_CO",
+          "importance": 0.0239
+        },
+        {
+          "feature": "State_MN",
+          "importance": 0.0211
+        },
+        {
+          "feature": "Weather_Condition_Cloudy",
+          "importance": 0.0201
+        },
+        {
+          "feature": "State_PA",
+          "importance": 0.017
+        }
+      ]
+    },
+    "XGBoost (balanced weights)": {
+      "accuracy": 0.5007,
+      "precision_macro": 0.3656,
+      "recall_macro": 0.6222,
+      "f1_macro": 0.3373,
+      "per_class_f1": {
+        "1": 0.0812,
+        "2": 0.6204,
+        "3": 0.4824,
+        "4": 0.1653
+      },
+      "confusion_matrix": [
+        [
+          2055,
+          200,
+          199,
+          161
+        ],
+        [
+          40518,
+          110643,
+          51032,
+          36808
+        ],
+        [
+          4808,
+          5756,
+          32813,
+          7061
+        ],
+        [
+          627,
+          1082,
+          1553,
+          4684
+        ]
+      ],
+      "train_seconds": 427.6,
+      "feature_importance": [
+        {
+          "feature": "State_CA",
+          "importance": 0.0582
+        },
+        {
+          "feature": "State_GA",
+          "importance": 0.0455
+        },
+        {
+          "feature": "Traffic_Signal",
+          "importance": 0.0381
+        },
+        {
+          "feature": "State_AR",
+          "importance": 0.0357
+        },
+        {
+          "feature": "Weather_Condition_Clear",
+          "importance": 0.035
+        },
+        {
+          "feature": "Weather_Condition_Fair",
+          "importance": 0.0335
+        },
+        {
+          "feature": "State_MN",
+          "importance": 0.0334
+        },
+        {
+          "feature": "Month",
+          "importance": 0.0333
+        },
+        {
+          "feature": "State_SC",
+          "importance": 0.0323
+        },
+        {
+          "feature": "State_LA",
+          "importance": 0.0274
+        },
+        {
+          "feature": "Weather_Condition_Scattered Clouds",
+          "importance": 0.0259
+        },
+        {
+          "feature": "Weather_Condition_Overcast",
+          "importance": 0.0242
+        },
+        {
+          "feature": "Weekday",
+          "importance": 0.0216
+        },
+        {
+          "feature": "Crossing",
+          "importance": 0.0206
+        },
+        {
+          "feature": "State_VA",
+          "importance": 0.0193
+        }
+      ]
+    },
+    "LightGBM": {
+      "accuracy": 0.8233,
+      "precision_macro": 0.6243,
+      "recall_macro": 0.3322,
+      "f1_macro": 0.3535,
+      "per_class_f1": {
+        "1": 0.0527,
+        "2": 0.8986,
+        "3": 0.4212,
+        "4": 0.0414
+      },
+      "confusion_matrix": [
+        [
+          74,
+          2514,
+          27,
+          0
+        ],
+        [
+          97,
+          230961,
+          7872,
+          71
+        ],
+        [
+          17,
+          34611,
+          15781,
+          29
+        ],
+        [
+          5,
+          6964,
+          807,
+          170
+        ]
+      ],
+      "train_seconds": 320.9,
+      "feature_importance": [
+        {
+          "feature": "Start_Lat",
+          "importance": 18367.0
+        },
+        {
+          "feature": "Start_Lng",
+          "importance": 17273.0
+        },
+        {
+          "feature": "Pressure(in)",
+          "importance": 10323.0
+        },
+        {
+          "feature": "Humidity(%)",
+          "importance": 7656.0
+        },
+        {
+          "feature": "Temperature(F)",
+          "importance": 7629.0
+        },
+        {
+          "feature": "Wind_Speed(mph)",
+          "importance": 5983.0
+        },
+        {
+          "feature": "Wind_Chill(F)",
+          "importance": 2531.0
+        },
+        {
+          "feature": "Visibility(mi)",
+          "importance": 1886.0
+        },
+        {
+          "feature": "Traffic_Signal",
+          "importance": 1805.0
+        },
+        {
+          "feature": "Junction",
+          "importance": 1249.0
+        },
+        {
+          "feature": "Crossing",
+          "importance": 1191.0
+        },
+        {
+          "feature": "Precipitation(in)",
+          "importance": 1122.0
+        },
+        {
+          "feature": "Weather_Condition_Fair",
+          "importance": 1013.0
+        },
+        {
+          "feature": "Sunrise_Sunset_Day",
+          "importance": 962.0
+        },
+        {
+          "feature": "Weather_Condition_Clear",
+          "importance": 799.0
+        }
+      ]
+    },
+    "LightGBM (balanced)": {
+      "accuracy": 0.5293,
+      "precision_macro": 0.3733,
+      "recall_macro": 0.6336,
+      "f1_macro": 0.3527,
+      "per_class_f1": {
+        "1": 0.0893,
+        "2": 0.6492,
+        "3": 0.5041,
+        "4": 0.1683
+      },
+      "confusion_matrix": [
+        [
+          2015,
+          259,
+          185,
+          156
+        ],
+        [
+          35910,
+          118281,
+          47916,
+          36894
+        ],
+        [
+          4060,
+          5727,
+          33709,
+          6942
+        ],
+        [
+          542,
+          1135,
+          1497,
+          4772
+        ]
+      ],
+      "train_seconds": 375.4,
+      "feature_importance": [
+        {
+          "feature": "Start_Lat",
+          "importance": 16163.0
+        },
+        {
+          "feature": "Start_Lng",
+          "importance": 15366.0
+        },
+        {
+          "feature": "Pressure(in)",
+          "importance": 10850.0
+        },
+        {
+          "feature": "Temperature(F)",
+          "importance": 8762.0
+        },
+        {
+          "feature": "Humidity(%)",
+          "importance": 8208.0
+        },
+        {
+          "feature": "Wind_Speed(mph)",
+          "importance": 6205.0
+        },
+        {
+          "feature": "Wind_Chill(F)",
+          "importance": 2411.0
+        },
+        {
+          "feature": "Visibility(mi)",
+          "importance": 2153.0
+        },
+        {
+          "feature": "Traffic_Signal",
+          "importance": 1647.0
+        },
+        {
+          "feature": "Precipitation(in)",
+          "importance": 1243.0
+        },
+        {
+          "feature": "Junction",
+          "importance": 1228.0
+        },
+        {
+          "feature": "Weather_Condition_Fair",
+          "importance": 1014.0
+        },
+        {
+          "feature": "Sunrise_Sunset_Day",
+          "importance": 1008.0
+        },
+        {
+          "feature": "Crossing",
+          "importance": 1007.0
+        },
+        {
+          "feature": "Hour",
+          "importance": 935.0
+        }
+      ]
+    }
+  },
+  "feature_importance": [
+    {
+      "feature": "Start_Lat",
+      "importance": 16163.0
+    },
+    {
+      "feature": "Start_Lng",
+      "importance": 15366.0
+    },
+    {
+      "feature": "Pressure(in)",
+      "importance": 10850.0
+    },
+    {
+      "feature": "Temperature(F)",
+      "importance": 8762.0
+    },
+    {
+      "feature": "Humidity(%)",
+      "importance": 8208.0
+    },
+    {
+      "feature": "Wind_Speed(mph)",
+      "importance": 6205.0
+    },
+    {
+      "feature": "Wind_Chill(F)",
+      "importance": 2411.0
+    },
+    {
+      "feature": "Visibility(mi)",
+      "importance": 2153.0
+    },
+    {
+      "feature": "Traffic_Signal",
+      "importance": 1647.0
+    },
+    {
+      "feature": "Precipitation(in)",
+      "importance": 1243.0
+    },
+    {
+      "feature": "Junction",
+      "importance": 1228.0
+    },
+    {
+      "feature": "Weather_Condition_Fair",
+      "importance": 1014.0
+    },
+    {
+      "feature": "Sunrise_Sunset_Day",
+      "importance": 1008.0
+    },
+    {
+      "feature": "Crossing",
+      "importance": 1007.0
+    },
+    {
+      "feature": "Hour",
+      "importance": 935.0
+    }
+  ],
+  "feature_medians": {
+    "Temperature(F)": 64.0,
+    "Wind_Chill(F)": 64.0,
+    "Humidity(%)": 67.0,
+    "Pressure(in)": 29.860000610351562,
+    "Visibility(mi)": 10.0,
+    "Wind_Speed(mph)": 7.0,
+    "Precipitation(in)": 0.0,
+    "Start_Lat": 35.820072174072266,
+    "Start_Lng": -87.7738037109375,
+    "Hour": 12.0,
+    "Weekday": 0.0,
+    "Month": 1.0,
+    "Is_Weekend": 0.0,
+    "Is_Rush_Hour": 0.0,
+    "Is_Night": 0.0,
+    "Crossing": 0.0,
+    "Junction": 0.0,
+    "Traffic_Signal": 0.0,
+    "Amenity": 0.0,
+    "Bump": 0.0,
+    "Give_Way": 0.0,
+    "No_Exit": 0.0,
+    "Railway": 0.0,
+    "Roundabout": 0.0,
+    "Station": 0.0,
+    "Stop": 0.0,
+    "Traffic_Calming": 0.0,
+    "Turning_Loop": 0.0
+  },
+  "features": [
+    "Temperature(F)",
+    "Wind_Chill(F)",
+    "Humidity(%)",
+    "Pressure(in)",
+    "Visibility(mi)",
+    "Wind_Speed(mph)",
+    "Precipitation(in)",
+    "Start_Lat",
+    "Start_Lng",
+    "Hour",
+    "Weekday",
+    "Month",
+    "Is_Weekend",
+    "Is_Rush_Hour",
+    "Is_Night",
+    "Crossing",
+    "Junction",
+    "Traffic_Signal",
+    "Amenity",
+    "Bump",
+    "Give_Way",
+    "No_Exit",
+    "Railway",
+    "Roundabout",
+    "Station",
+    "Stop",
+    "Traffic_Calming",
+    "Turning_Loop",
+    "State",
+    "Weather_Condition",
+    "Sunrise_Sunset",
+    "Wind_Direction"
+  ],
+  "training_rows": 1200000,
+  "test_rows": 300000,
+  "sample_size": 1500000,
+  "sample_n_requested": 1500000,
+  "rows_analysed": 1500000,
+  "class_distribution": {
+    "1": 13075,
+    "2": 1195005,
+    "3": 252188,
+    "4": 39732
+  },
+  "dataset_file": "US_Accidents_March23.csv",
+  "dataset_rows_total": 7728394,
+  "trained_at": "2026-12-03"
+}

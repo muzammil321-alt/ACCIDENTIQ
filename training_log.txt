@@ -1,0 +1,17 @@
+sample loaded (1500000, 29) (1s)
+engineered (9s)
+split train 1,200,000 test 300,000 (13s)
+preprocessed (1200000, 103) -> 103 cols (40s)
+/home/hatch/workspace/accident-build/.venv-verify/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=4', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+== Logistic Regression: acc=0.3739 F1=0.2636 per-class={'1': 0.0576, '2': 0.4904, '3': 0.3984, '4': 0.1079} (227s)
+== Decision Tree: acc=0.5386 F1=0.3337 per-class={'1': 0.0857, '2': 0.6712, '3': 0.4484, '4': 0.1294} (48s)
+== Random Forest: acc=0.5424 F1=0.3434 per-class={'1': 0.098, '2': 0.6704, '3': 0.4597, '4': 0.1455} (155s)
+== Gradient Boosting: acc=0.8099 F1=0.3146 per-class={'1': 0.0541, '2': 0.8922, '3': 0.2905, '4': 0.0215} (376s)
+== Gradient Boosting (balanced weights): acc=0.5044 F1=0.3393 per-class={'1': 0.081, '2': 0.6253, '3': 0.4894, '4': 0.1616} (1026s)
+== XGBoost: acc=0.8156 F1=0.3187 per-class={'1': 0.0165, '2': 0.8953, '3': 0.3302, '4': 0.0328} (519s)
+== XGBoost (balanced weights): acc=0.5007 F1=0.3373 per-class={'1': 0.0812, '2': 0.6204, '3': 0.4824, '4': 0.1653} (428s)
+== LightGBM: acc=0.8233 F1=0.3535 per-class={'1': 0.0527, '2': 0.8986, '3': 0.4212, '4': 0.0414} (321s)
+== LightGBM (balanced): acc=0.5293 F1=0.3527 per-class={'1': 0.0893, '2': 0.6492, '3': 0.5041, '4': 0.1683} (375s)
+BEST by F1-macro: LightGBM F1=0.3535  total elapsed 58.7 min
+DONE

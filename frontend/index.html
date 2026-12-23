@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ACCIDENTIQ - FUSION INTELLIGENCE CENTER</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="vendor/leaflet/leaflet.css"></head>
+<body>
+<header>
+  <div class="brand"><div class="logo">A</div><div><h1>ACCIDENTIQ</h1><p>FUSION INTELLIGENCE CENTER &mdash; US ACCIDENT SEVERITY PREDICTION</p></div></div>
+  <div class="stamp">GUI v13 &mdash; TACTICAL FUSION &mdash; CHAT AGENT &mdash; 2026-12-16</div>
+  <div class="clock-box"><div id="clock-time">--:--:--</div><div id="clock-date">---</div></div>
+  <div id="conn" class="chip">Connecting...</div>
+</header>
+<div class="ticker-bar"><span class="ticker-label">ALERTS</span><div class="ticker-viewport"><div id="ticker-track" class="ticker-track">LOADING REAL PROJECT FEED...</div></div></div>
+<div class="shell">
+  <aside class="left-rail">
+    <div class="rail-panel feed-panel">
+      <h3 class="rail-h">INTERCEPT FEED <span class="live-dot"></span><span class="rail-sub">ACTIVE</span></h3>
+      <div id="intercept-feed" class="intercept-feed"><p class="feed-line">Establishing feed from real project data...</p></div>
+    </div>
+    <div class="rail-panel">
+      <h3 class="rail-h">LAYERS</h3>
+      <nav>
+      <button class="tab active" data-page="command"><i class="sq" style="background:#19E3E3"></i> Command Center</button>
+      <button class="tab" data-page="training"><i class="sq" style="background:#2DD4BF"></i> Training Lab</button>
+      <button class="tab" data-page="predict"><i class="sq" style="background:#FFD60A"></i> Predict Severity</button>
+      <button class="tab" data-page="hotspots"><i class="sq" style="background:#FF8A00"></i> Hotspots &amp; Insights</button>
+      <button class="tab" data-page="map"><i class="sq" style="background:#FF3B30"></i> Map &amp; Safe Route</button>
+      <button class="tab" data-page="dataset"><i class="sq" style="background:#B388FF"></i> Dataset</button>
+      </nav>
+    </div>
+    <div class="rail-panel">
+      <h3 class="rail-h">SYSTEM</h3>
+      <p class="rail-note">11 AGENTS ONLINE<br>MODEL: BALANCED LIGHTGBM<br>DATA: US ACCIDENTS 2016-2023<br>LIVE TRAFFIC: NOT INCLUDED</p>
+    </div>
+  </aside>
+  <main>
+<section id="page-command" class="page active">
+  <div class="kpis">
+    <div class="kpi"><span>Total Accidents Analysed</span><strong id="kpi-total">Not trained yet</strong></div>
+    <div class="kpi"><span>Best Model</span><strong id="kpi-model">-</strong></div>
+    <div class="kpi"><span>Best F1 Score</span><strong id="kpi-f1">-</strong></div>
+    <div class="kpi danger"><span>Severe Accidents (3+4)</span><strong id="kpi-severe">-</strong></div>
+  </div>
+  <div class="command-grid">
+    <div class="panel orbit-panel">
+      <h2>AGENT NETWORK // LIVE</h2>
+      <div class="orbit-wrap"><canvas id="orbit" width="640" height="640"></canvas>
+        <div class="boss-node"><strong>BOSS</strong><small>Orchestrator</small></div>
+        <div id="agent-nodes"></div>
+      </div>
+      <p class="hint">Each glowing node is a real agent module in the backend. When training runs, working agents pulse and Mission Control updates live.</p>
+    </div>
+    <aside class="panel mission">
+      <h2>MISSION CONTROL</h2>
+      <div id="mission-list"></div>
+      <h3>System</h3>
+      <p id="sys-status">Loading...</p>
+    </aside>
+  </div>
+</section>
+
+<section id="page-training" class="page">
+  <div class="panel"><h2>TRAINING LAB</h2>
+    <p id="ds-status">Checking dataset...</p>
+    <label class="big-label">Training sample size (real rows, stratified)
+      <select id="sample-n"><option value="50000">50,000 - quick test</option>
+      <option value="150000">150,000 - medium</option>
+      <option value="300000" selected>300,000 - recommended</option>
+      <option value="500000">500,000 - slower, stronger</option><option value="1000000">1,000,000 - very slow</option><option value="1500000">1,500,000 - v5 SUPER size (very slow)</option></select></label>
+    <button id="train-btn" class="primary">TRAIN ALL MODELS</button>
+    <p class="hint">Trains Logistic Regression, Decision Tree, Random Forest, Gradient Boosting, XGBoost and LightGBM on the real Kaggle data. The shipped model was trained on a 1,500,000-row stratified sample of the full dataset. Your shipped model is protected: it is backed up first and is only replaced if a retrain scores a better F1-macro than the shipped model (0.3527). Otherwise the shipped model stays active and the retrain results are shown for comparison. All numbers below come from that real training run - nothing is pre-written.</p>
+    <div id="retrain-banner"></div>
+    <button id="restore-btn" class="primary" style="display:none">RESTORE SHIPPED MODEL</button>
+    <h3>Live Agent Log</h3><div id="train-log" class="log">No training run yet.</div>
+    <div id="retrain-table"></div>
+    <h3>Model Comparison</h3><div id="model-table"><p>Not trained yet.</p></div>
+    <div class="two-col"><div><h3>Confusion Matrix - Best Model</h3><div id="confusion"></div></div>
+    <div><h3>Top Features - Best Tree Model</h3><div id="feat-bars"></div></div></div>
+  </div>
+</section>
+
+<section id="page-predict" class="page">
+  <div class="panel"><h2>PREDICT ACCIDENT SEVERITY</h2>
+  <p class="hint">Easy inputs: every field below is a dropdown - just pick the closest option, no typing needed. Then press PREDICT SEVERITY.</p>
+  <form id="predict-form" class="form-grid">
+    <label>State <select name="state"><option value="AL">AL</option><option value="AR">AR</option><option value="AZ">AZ</option><option value="CA" selected>CA</option><option value="CO">CO</option><option value="CT">CT</option><option value="DC">DC</option><option value="DE">DE</option><option value="FL">FL</option><option value="GA">GA</option><option value="IA">IA</option><option value="ID">ID</option><option value="IL">IL</option><option value="IN">IN</option><option value="KS">KS</option><option value="KY">KY</option><option value="LA">LA</option><option value="MA">MA</option><option value="MD">MD</option><option value="ME">ME</option><option value="MI">MI</option><option value="MN">MN</option><option value="MO">MO</option><option value="MS">MS</option><option value="MT">MT</option><option value="NC">NC</option><option value="ND">ND</option><option value="NE">NE</option><option value="NH">NH</option><option value="NJ">NJ</option><option value="NM">NM</option><option value="NV">NV</option><option value="NY">NY</option><option value="OH">OH</option><option value="OK">OK</option><option value="OR">OR</option><option value="PA">PA</option><option value="RI">RI</option><option value="SC">SC</option><option value="SD">SD</option><option value="TN">TN</option><option value="TX">TX</option><option value="UT">UT</option><option value="VA">VA</option><option value="VT">VT</option><option value="WA">WA</option><option value="WI">WI</option><option value="WV">WV</option><option value="WY">WY</option></select></label>
+    <label>Weather <select name="weather_condition"><option>Fair</option><option>Clear</option><option>Mostly Cloudy</option><option>Cloudy</option><option>Partly Cloudy</option><option>Overcast</option><option>Scattered Clouds</option><option>Light Rain</option><option>Light Snow</option><option>Other</option></select></label>
+    <label>Temperature (F) <select name="temperature"><option value="-10">-10°F - Extremely Cold</option><option value="0">0°F - Freezing</option><option value="10">10°F - Very Cold</option><option value="20">20°F - Cold</option><option value="30">30°F - Cold</option><option value="40">40°F - Cool</option><option value="50">50°F - Mild</option><option value="60">60°F - Pleasant</option><option value="70" selected>70°F - Warm</option><option value="80">80°F - Hot</option><option value="90">90°F - Very Hot</option><option value="100">100°F - Extremely Hot</option></select></label>
+    <label>Visibility (miles) <select name="visibility"><option value="0.25">0.25 miles - Almost Zero (Very Foggy)</option><option value="0.5">0.5 miles - Very Low (Foggy)</option><option value="1">1 mile - Low</option><option value="1.5">1.5 miles - Low</option><option value="2">2 miles - Low</option><option value="3">3 miles - Medium</option><option value="5">5 miles - Good</option><option value="7">7 miles - Very Good</option><option value="10" selected>10 miles - Clear View</option></select></label>
+    <label>Precipitation (in) <select name="precipitation"><option value="0" selected>0 - No Rain</option><option value="0.05">0.05 - Very Light Rain</option><option value="0.1">0.1 - Light Rain</option><option value="0.25">0.25 - Moderate Rain</option><option value="0.5">0.5 - Heavy Rain</option><option value="1.0">1.0 - Very Heavy Rain</option></select></label>
+    <label>Wind Speed (mph) <select name="wind_speed"><option value="0">0 mph - Calm</option><option value="5">5 mph - Light Breeze</option><option value="10" selected>10 mph - Light Wind</option><option value="15">15 mph - Moderate Wind</option><option value="20">20 mph - Strong Wind</option><option value="25">25 mph - Strong Wind</option><option value="30">30 mph - Very Strong Wind</option><option value="40">40 mph - Storm Wind</option></select></label>
+    <label>Humidity (%) <select name="humidity"><option value="10">10% - Very Dry</option><option value="20">20%</option><option value="30">30% - Dry</option><option value="40">40%</option><option value="50" selected>50% - Normal</option><option value="60">60%</option><option value="70">70% - Humid</option><option value="80">80%</option><option value="90">90% - Very Humid</option><option value="100">100% - Extremely Humid</option></select></label>
+    <label>Pressure (in) <select name="pressure"><option value="28.5">28.5 - Very Low (Stormy)</option><option value="29.0">29.0 - Low</option><option value="29.5">29.5 - Normal</option><option value="29.9" selected>29.9 - Normal</option><option value="30.0">30.0 - Normal</option><option value="30.2">30.2 - High</option><option value="30.5">30.5 - Very High</option></select></label>
+    <label>Hour (0-23) <select name="hour"><option value="0">0 - 12 AM (Midnight)</option><option value="1">1 - 1 AM</option><option value="2">2 - 2 AM</option><option value="3">3 - 3 AM</option><option value="4">4 - 4 AM</option><option value="5">5 - 5 AM</option><option value="6">6 - 6 AM</option><option value="7">7 - 7 AM (Rush Hour)</option><option value="8">8 - 8 AM (Rush Hour)</option><option value="9">9 - 9 AM</option><option value="10">10 - 10 AM</option><option value="11">11 - 11 AM</option><option value="12">12 - 12 PM (Midday)</option><option value="13">13 - 1 PM</option><option value="14">14 - 2 PM</option><option value="15">15 - 3 PM</option><option value="16">16 - 4 PM (Rush Hour)</option><option value="17" selected>17 - 5 PM (Rush Hour)</option><option value="18">18 - 6 PM (Rush Hour)</option><option value="19">19 - 7 PM</option><option value="20">20 - 8 PM</option><option value="21">21 - 9 PM</option><option value="22">22 - 10 PM</option><option value="23">23 - 11 PM (Late Night)</option></select></label>
+    <label>Weekday <select name="weekday"><option value="0">Monday</option><option value="1">Tuesday</option><option value="2">Wednesday</option><option value="3">Thursday</option><option value="4">Friday</option><option value="5" selected>Saturday</option><option value="6">Sunday</option></select></label>
+    <label>Day / Night <select name="sunrise_sunset"><option selected>Day</option><option>Night</option></select></label>
+    <label>Crossing Nearby? <select name="crossing"><option value="no" selected>No</option><option value="yes">Yes</option></select></label>
+    <label>Junction Nearby? <select name="junction"><option value="no">No</option><option value="yes" selected>Yes</option></select></label>
+    <label>Traffic Signal Nearby? <select name="traffic_signal"><option value="no" selected>No</option><option value="yes">Yes</option></select></label>
+    <button class="primary" type="submit">PREDICT SEVERITY</button>
+  </form>
+  <div id="predict-result" class="result-card"><p>Pick a scenario above using the dropdowns, then press PREDICT SEVERITY. The result comes from the saved trained model.</p></div>
+  <h3 class="out-h">Compare Two Scenarios</h3>
+  <p class="hint">Pick two different situations and see side by side which one the model thinks is more dangerous, and why. Scenario B starts as a night-rain example.</p>
+  <div class="two-col">
+    <div class="cmp-box"><h3>Scenario A</h3><div id="cmp-a" class="cmp-grid"></div></div>
+    <div class="cmp-box"><h3>Scenario B</h3><div id="cmp-b" class="cmp-grid"></div></div>
+  </div>
+  <button id="cmp-btn" class="primary" type="button">COMPARE SCENARIOS</button>
+  <div id="cmp-result"></div>
+  </div>
+</section>
+
+<section id="page-hotspots" class="page">
+  <div class="panel"><h2>HOTSPOTS &amp; INSIGHTS</h2>
+  <h3>Mini Map - Top Accident Cities (red = most dangerous)</h3><div id="mini-map" class="map-box small"></div>
+  <div id="hotspot-content"><p>Not trained yet. Hotspots are computed from the real data during training.</p></div></div>
+</section>
+
+<section id="page-map" class="page">
+  <div class="panel"><h2>MAP &amp; SAFE ROUTE</h2>
+    <div class="map-toggle">
+      <button id="toggle-live" class="toggle-btn active" type="button">LIVE MAP - Real Streets</button>
+      <button id="toggle-offline" class="toggle-btn" type="button">OFFLINE MAP - No Internet Needed</button>
+      <span class="style-toggle-label">MAP STYLE</span>
+      <button id="style-dark" class="toggle-btn active" type="button">DARK</button>
+      <button id="style-light" class="toggle-btn" type="button">LIGHT</button>
+    </div>
+
+    <div id="live-map-wrap">
+      <p class="live-note"><strong>Live map, real roads and live weather.</strong> Accident risk is scored from real accident history (2016-2023). <strong>Live traffic is not included.</strong> The live map needs internet; without it, use the Offline Map above. Drag the map to move it, scroll to zoom, or use the arrow buttons on the map.</p>
+      <div class="legend">
+        <span><i class="dot" style="background:#FF3B30"></i> Red - Most dangerous (25%+ serious)</span>
+        <span><i class="dot" style="background:#FF8A00"></i> Orange - Dangerous (19-25%)</span>
+        <span><i class="dot" style="background:#FFD60A"></i> Yellow - Medium (13-19%)</span>
+        <span><i class="dot" style="background:#2EE66B"></i> Green - Lower (under 13%)</span>
+      </div>
+      <div id="live-notice" class="notice" style="display:none"></div>
+      <div class="map-stage">
+        <div id="live-map"></div>
+        <button id="sidebar-open" class="sidebar-open" type="button" title="Show the route selection panel">&#9654; ROUTE PANEL</button>
+        <aside class="map-sidebar" id="map-sidebar" aria-label="Route selection">
+          <button id="sidebar-close" class="sidebar-close wide" type="button" aria-label="Hide route panel" title="Hide this panel so the map is clear">HIDE PANEL &#10005;</button>
+          <h3>Plan Your Safest Route</h3>
+          <p class="side-sub">Type any real place or pick a city, then find the safest real road route with live weather.</p>
+          <div class="place-box">
+            <div class="search-wrap">
+              <label>From <input id="live-from" type="text" placeholder="Type a place, e.g. Miami, FL" autocomplete="off"></label>
+              <div id="live-from-sug" class="suggestions"></div>
+            </div>
+            <label class="quick">Quick pick <select id="live-from-quick"></select></label>
+            <button id="my-location" class="secondary" type="button">USE MY LOCATION</button>
+          </div>
+          <div class="place-box">
+            <div class="search-wrap">
+              <label>To <input id="live-to" type="text" placeholder="Type a place, e.g. Orlando, FL" autocomplete="off"></label>
+              <div id="live-to-sug" class="suggestions"></div>
+            </div>
+            <label class="quick">Quick pick <select id="live-to-quick"></select></label>
+          </div>
+          <div class="place-box">
+            <label>Travel Hour <select id="live-hour"></select></label>
+            <button id="live-route-btn" class="primary" type="button">FIND SAFEST PATH</button>
+            <p class="hint" id="live-picked">Pick a start and a destination first.</p>
+          </div>
+          <div class="place-box layers-box">
+            <h4>MAP LAYERS</h4>
+            <label class="layer-row"><input type="checkbox" id="layer-hotspots" checked> <i class="sq" style="background:#FF3B30"></i> HOTSPOT CIRCLES</label>
+            <label class="layer-row"><input type="checkbox" id="layer-routes" checked> <i class="sq" style="background:#19E3E3"></i> ROUTES</label>
+          </div>
+        </aside>
+        <div class="map-arrows" aria-label="Move map">
+          <button id="map-up" class="arr-up" type="button" title="Move map up" aria-label="Move map up">&#9650;</button>
+          <button id="map-left" class="arr-left" type="button" title="Move map left" aria-label="Move map left">&#9664;</button>
+          <button id="map-reset" class="arr-reset" type="button" title="Reset view to whole USA" aria-label="Reset view">USA</button>
+          <button id="map-right" class="arr-right" type="button" title="Move map right" aria-label="Move map right">&#9654;</button>
+          <button id="map-down" class="arr-down" type="button" title="Move map down" aria-label="Move map down">&#9660;</button>
+        </div>
+        <aside class="map-city-card" id="live-city-info"><button class="city-close" type="button" aria-label="Close city details" title="Close">&times;</button><h3>City Details</h3><p>Drag the map to move it and scroll to zoom. Click any coloured city circle to see its real accident record: total accidents, serious share, and its most dangerous (peak) hour. Bigger circle = more accidents.</p></aside>
+      </div>
+      <h3 class="out-h">Best Path - Safest Real Road Route</h3>
+      <p class="hint">Use the Route Options panel on the map: type any real place (city, address, landmark) or use a quick-pick city. ACCIDENTIQ finds real driving routes on real roads, checks the <strong>live weather</strong> on the way, scores each route with real accident history + the trained model, and marks the safest one.</p>
+      <div id="live-route-results"></div>
+    </div>
+
+    <div id="offline-map-wrap" style="display:none">
+      <p class="hint">Offline backup map - works with no internet. Every dot is a real city from the US Accidents data (2016-2023). Bigger dot = more accidents. Colour = how dangerous the city is (share of serious accidents, Severity 3+4).</p>
+      <div class="legend">
+        <span><i class="dot" style="background:#FF3B30"></i> Red - Most dangerous (25%+ serious)</span>
+        <span><i class="dot" style="background:#FF8A00"></i> Orange - Dangerous (19-25%)</span>
+        <span><i class="dot" style="background:#FFD60A"></i> Yellow - Medium (13-19%)</span>
+        <span><i class="dot" style="background:#2EE66B"></i> Green - Lower (under 13%)</span>
+      </div>
+      <div class="map-layout">
+        <div id="main-map" class="map-box"></div>
+        <aside class="city-info" id="city-info"><button class="city-close" type="button" aria-label="Close city details" title="Close">&times;</button><h3>City Details</h3><p>Click any city dot on the map to see its real accident record: total accidents, serious share, and its most dangerous (peak) hour.</p></aside>
+      </div>
+      <h3 class="out-h">Best Path - Safest Route Planner (Offline)</h3>
+      <p class="hint">Pick a start city, a destination, the hour you will travel and the weather. ACCIDENTIQ compares route options through real cities and marks the one with the lowest accident risk from history. <strong>Based on real accident history 2016-2023 - not live traffic.</strong> Distances are straight-line approximations between cities, so real road distance will be longer.</p>
+      <div class="route-form">
+        <label>From City <select id="route-from"></select></label>
+        <label>To City <select id="route-to"></select></label>
+        <label>Travel Hour <select id="route-hour"></select></label>
+        <label>Weather <select id="route-weather"></select></label>
+        <button id="route-btn" class="primary" type="button">FIND SAFEST PATH</button>
+      </div>
+      <div id="route-results"></div>
+    </div>
+  </div>
+</section>
+
+<section id="page-dataset" class="page">
+  <div class="panel"><h2>DATASET - REAL KAGGLE DATA ONLY</h2>
+    <p><strong>Source:</strong> US Accidents (2016-2023) by Sobhan Moosavi on Kaggle - 7.7 million real accident records, 49 US states, Severity 1-4.</p>
+    <p><strong>Kaggle page:</strong> https://www.kaggle.com/datasets/sobhanmoosavi/us-accidents</p>
+    <h3>How to download (free)</h3>
+    <ol class="steps"><li>Open the Kaggle link above and sign in with a free Kaggle account.</li>
+    <li>Click <strong>Download</strong> and unzip the downloaded file.</li>
+    <li>Copy <strong>US_Accidents_March23.csv</strong> into this project's <strong>data</strong> folder.</li>
+    <li>Come back here - the file status below should show the file, then go to Training Lab and press TRAIN.</li></ol>
+    <p class="hint">The shipped model was trained on a 1,500,000-row stratified sample of the full 7.7 million-row dataset, and the map hotspots were computed from all 7.7 million rows. A 400,001-row real sample CSV is in the data folder so you can retrain from the Training Lab. The full CSV (about 1.5 GB) is not inside this zip - Kaggle needs a login to download it, and it is only needed if you want to retrain on all 7.7 million rows. No synthetic data is shipped as real data in this project.</p>
+    <h3>Your file status</h3><div id="dataset-info">Checking...</div>
+  </div>
+</section>
+  </main>
+  <aside class="right-rail">
+    <div class="rail-panel threatcon">
+      <h3 class="rail-h">THREATCON</h3>
+      <p class="rail-label">ALERT CONDITION: <span id="tc-condition">LOADING</span></p>
+      <p class="rail-label">COMPOSITE RISK INDEX</p>
+      <div class="tc-score"><span id="tc-score">-</span><small> / 10</small></div>
+      <div class="tc-bar"><i id="tc-bar-fill"></i></div>
+      <div id="tc-factors" class="rail-rows"></div>
+    </div>
+    <div class="rail-panel">
+      <h3 class="rail-h">CONDITIONS</h3>
+      <p class="rail-label">RECORDED WEATHER IN REAL DATA</p>
+      <div id="cond-rows" class="rail-rows"><p class="rail-note">Loading...</p></div>
+      <p class="rail-note dim">Live weather is checked on every route result.</p>
+    </div>
+    <div class="rail-panel">
+      <h3 class="rail-h">SITREP</h3>
+      <div id="sitrep-rows" class="rail-rows"><p class="rail-note">Loading...</p></div>
+    </div>
+  </aside>
+</div>
+<footer>ACCIDENTIQ v13 &bull; TACTICAL FUSION &bull; Real Kaggle data &bull; Real ML training &bull; Metrics are only shown after a real training run</footer>
+
+<!-- v10: hideable route panel + easy output + falling text; v9 CHAT AGENT: tactical terminal, built-in assistant (no API key), English replies, short city forms -->
+<button id="chat-fab" type="button" aria-label="Open ACCIDENTIQ Assistant">AI CHAT // ASSISTANT</button>
+<div id="chat-panel" aria-hidden="true">
+  <div class="chat-head">
+    <div><strong>ACCIDENTIQ ASSISTANT</strong><small>TERMINAL LINK // PROJECT DETAILS + DOES THE WORK FOR YOU</small></div>
+    <button id="chat-close" type="button" aria-label="Close chat">&times;</button>
+  </div>
+  <div id="chat-messages"></div>
+  <div id="chat-chips">
+    <button type="button" class="chat-chip">Project details</button>
+    <button type="button" class="chat-chip">Miami to Orlando safest path</button>
+    <button type="button" class="chat-chip">Predict at night in rain</button>
+    <button type="button" class="chat-chip">Most dangerous city?</button>
+    <button type="button" class="chat-chip">Model results</button>
+    <button type="button" class="chat-chip">Help</button>
+  </div>
+  <form id="chat-form">
+    <input id="chat-input" type="text" placeholder="Type here... e.g. LA to SF safest path" autocomplete="off">
+    <button id="chat-send" type="submit">Send</button>
+  </form>
+  <p class="chat-note">Built-in assistant - no API key. Answers come from the real project data; routes and predictions are run for you. Short city forms work too: LA, NYC, MIA, SF.</p>
+</div>
+<script src="vendor/leaflet/leaflet.js"></script><script src="app.js"></script></body></html>
